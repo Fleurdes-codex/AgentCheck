@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.db
+*.xml
+!report/junit.xml
+.env
+test-results/
+build/
+report/model-results.json
