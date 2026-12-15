@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCheck · 售后客服测试报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18263b;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}button:hover{color:#047968}header{color:#fff;background:#13243b}main,.bar{width:min(1250px,94%);margin:auto}.bar,.row,.tabs,.kpi,.pair,.meta,.line{display:flex;align-items:center;gap:12px}.bar{height:68px;gap:38px}.brand{font-size:22px;font-weight:700;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}.tabs{height:100%}.tabs button{height:100%;padding:0 15px;color:#c2cfdf;border-bottom:3px solid transparent}.tabs .active,.tabs button:hover{color:#fff;border-color:#55ddc0}.push{margin-left:auto}.bar .push{color:#aabdd3;font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4dd4b1;margin-right:7px}main{padding:28px 0 25px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:17px}h3{font-size:15px}small,.sub,footer,.meta{color:#62738a;font-size:13px}.solid{background:#126c60;padding:9px 16px;border-radius:7px;color:#fff}.solid:hover{background:#095449;color:#fff}.kpi{margin:21px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.box,.metric{background:white;border:1px solid #dfe5ee;border-radius:12px;overflow:hidden}.metric{padding:16px 20px;position:relative}.num{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.4;letter-spacing:-.7px}.num small{font-weight:400;letter-spacing:0}.meter{height:5px;background:#edf1f7;border-radius:5px;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;background:#119881}.split{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);gap:18px;align-items:start}.pad{padding:19px 22px}.item{display:block;text-align:left;width:100%;padding:14px 20px;border-top:1px solid #edf0f4;border-left:3px solid transparent}.item.selected{background:#edf9f6;border-left-color:#0c9480;color:#006756}.item .row{justify-content:space-between}.item:hover{background:#f1f6fb}.badge,.tag{font-size:12px;border-radius:6px;padding:3px 8px;background:#e3f6ef;color:#087364;white-space:nowrap}.bad{background:#fff0ea;color:#b13a15}.tag{color:#48618a;background:#ecf1fa}code,.mono{font:13px/1.6 Consolas,monospace}.intro{padding-bottom:16px;border-bottom:1px solid #e4eaf1}.sub{margin-top:5px}.entry{position:relative;margin:17px 0 0 11px;border-left:1px solid #d9e1eb;padding:0 0 6px 24px}.step{display:inline-grid;place-items:center;background:#eaf0fb;color:#466590;width:23px;height:23px;position:absolute;left:-12px;top:0;border-radius:50%;font:12px Consolas}.pair{align-items:stretch;margin-top:8px}.pair>div{flex:1;min-width:0;padding:10px 14px;background:#f5f7fb;border-radius:7px;overflow-wrap:anywhere}.pair>.diff{background:#fff4ee}.line{flex-wrap:wrap;gap:7px}.meta{flex-wrap:wrap;font-size:12px;gap:6px;margin:5px 0}.diff b{color:#b13a15}.good{color:#087364}input,select{border:1px solid #ccd7e3;padding:6px 8px;border-radius:6px;background:white;max-width:100%}input{width:100%;margin-top:10px}.list{max-height:530px;overflow:auto}.compact{padding:10px 18px}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{border-top:1px solid #ebeff4;padding:11px 20px}th{color:#65778e;font-size:12px;background:#f6f8fb}footer{text-align:center;margin-top:22px}.empty{padding:22px;color:#687990}.note{padding:12px 16px;background:#edf4ff;color:#344e79;border-radius:7px;margin-top:14px}.rule{border-top:1px solid #e4eaf1;padding-top:14px;margin-top:14px}.rail{padding:14px 20px}.smallcap{font-size:11px;color:#65778e;letter-spacing:1.1px;font-weight:600}.rail h2{margin-top:3px}
+@media(max-width:850px){.bar{height:auto;flex-wrap:wrap;gap:7px;padding-top:12px}.tabs{height:44px;order:3;width:100%}.tabs button{padding:0 8px}.kpi{grid-template-columns:1fr 1fr;gap:9px}.split{grid-template-columns:1fr}.list{max-height:250px}.row{flex-wrap:wrap;gap:6px}.metric,.pad{padding:14px}.pair{flex-direction:column;gap:6px}.solid{padding:6px 10px}h1{font-size:21px}.entry{padding-left:17px}.num{font-size:25px}.bar .push{font-size:11px}.brand{font-size:19px}.intro .push{margin-left:0}main{padding-top:17px}}
+</style>
+<header><div class="bar"><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9v14l-13 7-13-7V9Z" stroke="#51ddbd" stroke-width="3"/><path d="m9 16 5 5 10-11" stroke="white" stroke-width="3"/></svg>AgentCheck</div><nav class="tabs" id="tabs"></nav><div class="push"><i class="dot"></i>离线报告　/　模拟订单</div></div></header>
+<main><div class="row"><div><h1>售后客服 · 自动化测试报告</h1><p class="sub">逐轮核对用户意图、工具调用和 SQLite 账本</p></div><button class="solid push" id="download">↓　导出测试结果</button></div>
+<div class="kpi" id="metrics"></div><div id="content"></div>
+<footer>AgentCheck　·　金额以分为单位　·　每个场景使用独立账本，无真实资金流转</footer></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),{base,changes,probes}=data;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const keys=Object.keys(changes),pass=base.filter(x=>x.ok).length,detected=keys.filter(k=>changes[k].failed.length).length,hits=probes.filter(x=>x.ok).length;
+const metric=(title,n,d,unit,color)=>'<div class="metric"><small>'+title+'</small><div class="num">'+n+' <small>'+unit+'</small></div><div class="meter"><i style="width:'+100*n/d+'%;background:'+color+'"></i></div></div>';
+$('metrics').innerHTML=metric('业务回归通过',pass,base.length,'/ '+base.length+' 场景','#0c9782')+metric('逐轮断言通过',base.flatMap(c=>c.rows).filter(r=>!r.diff.length).length,base.flatMap(c=>c.rows).length,'/ '+base.flatMap(c=>c.rows).length+' 轮','#5478d6')+metric('注入故障检出',detected,keys.length,'/ '+keys.length+' 项','#0c9782')+metric('意图分类命中',hits,probes.length,'/ '+probes.length+' 条','#e79b43');
+let tab=0,fault='round',caseID='TX03',query='',only=false;
+const labels=['故障注入','业务回归','意图评测'];
+const desc={round:'对话显示全额退款，账本却丢失不足一元的尾数。仅检查回复会漏报。',early:'用户刚提出申请，系统就直接退款。检查首轮工具调用能提前发现。',day7:'将可退期限从七天缩短到六天，观察边界订单是否被拒。',replay:'重复确认绕过判重，检查账本是否多出相同订单。',stale:'取消后保留旧申请，再次确认时仍然执行退款。'};
+const badge=(ok,y='通过',n='失败')=>'<span class="badge '+(ok?'':'bad')+'">'+(ok?y:n)+'</span>';
+const ledger=a=>a.length?a.map(([id,n])=>esc(id)+' · '+n+' 分').join('，'):'无记录';
+const fields={action:'动作',ledger:'账本',calls:'工具',cents:'金额',message:'文案'};
+function cell(x,label,red){
+ return '<div class="'+(red?'diff':'')+'"><small>'+label+'</small><div class="line"><code>'+esc(x.action)+'</code>'+(x.cents===null?'':x.cents+' 分')+'</div><div class="meta">工具　'+esc(x.calls.join(' → ')||'无')+'</div><b>账本　'+ledger(x.ledger)+'</b></div>';
+}
+function detail(c,options){
+ if(!c)return '<div class="empty">没有符合条件的场景</div>';
+ return '<div class="intro"><div class="row"><span class="tag">'+c.id+'</span><h2>'+esc(c.title)+'</h2>'+badge(c.ok,'通过','发现差异')+(options||'')+'</div><p class="sub">'+c.priority+'　/　'+c.group+'　/　'+c.rows.length+' 轮对话</p></div>'+
+ c.rows.map(({input:q,expected:e,actual:a,diff},i)=>'<div class="entry"><span class="step">'+(i+1)+'</span><div class="line"><h3>'+esc(q.text)+'</h3><small>'+q.session+' · '+(q.order||'未选订单')+'</small>'+(diff.length?badge(false,'',diff.map(k=>fields[k]).join('、')+'不符'):'')+'</div><div class="sub">客服　'+esc(a.message)+'</div><div class="pair">'+cell(e,'预期',false)+cell(a,'实际',diff.length)+'</div></div>').join('');
+}
+function show(){
+ $('tabs').innerHTML=labels.map((l,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';show()">'+l+'</button>').join('');
+ if(tab===2)return intentions();
+ $('content').innerHTML='<div class="split"><aside class="box" id="left"></aside><section class="box pad" id="right"></section></div>';
+ if(tab===0){
+ $('left').innerHTML='<div class="rail"><div class="smallcap">MUTATION TESTING</div><h2>每次只注入一种故障</h2><p class="sub">下方为人工设计的故障实验。</p></div>'+keys.map(k=>'<button data-fault="'+k+'" class="item '+(k===fault?'selected':'')+'" onclick="fault=this.dataset.fault;show()"><div class="row"><strong>'+changes[k].title+'</strong>'+badge(changes[k].failed.length,'已检出','未检出')+'</div><div class="meta">'+changes[k].failed.length+' 个场景发现差异</div></button>').join('');
+ const rows=changes[fault].failed;
+ function pick(id){
+ const opts='<select class="push" id="switch" aria-label="选择差异场景">'+rows.map(c=>'<option '+(id===c.id?'selected':'')+'>'+c.id+'</option>').join('')+'</select>';
+ $('right').innerHTML=detail(rows.find(c=>c.id===id),opts)+'<div class="note">'+desc[fault]+'</div>';
+ if($('switch'))$('switch').onchange=e=>pick(e.target.value);
+ }
+ pick(fault==='round'&&rows.some(c=>c.id==='TX03')?'TX03':rows[0]?.id);
+ }else{
+ $('left').innerHTML='<div class="rail"><h2>场景清单</h2><input id="search" aria-label="筛选场景" placeholder="搜索编号、模块或场景" value="'+esc(query)+'"></div><div id="cases" class="list"></div>';
+ $('search').oninput=e=>{query=e.target.value;list()};list();
+ }
+}
+function list(){
+ const rows=base.filter(c=>(c.id+c.group+c.title).toLowerCase().includes(query.trim().toLowerCase()));
+ if(!rows.some(c=>c.id===caseID))caseID=rows[0]?.id;
+ $('cases').innerHTML=rows.map(c=>'<button class="item compact '+(caseID===c.id?'selected':'')+'" data-case="'+c.id+'" onclick="caseID=this.dataset.case;list()"><div class="row"><span class="mono">'+c.id+' · '+c.priority+'</span>'+badge(c.ok)+'</div>'+esc(c.title)+'</button>').join('');
+ $('right').innerHTML=detail(rows.find(c=>c.id===caseID));
+}
+function intentions(){
+ const name={track:'查物流',refund:'申请退款',policy:'咨询规则',clarify:'需澄清'};
+ $('content').innerHTML='<section class="box"><div class="row pad"><div><h2>原始分类器 · '+(100*hits/probes.length).toFixed(1)+'% 命中</h2><p class="sub">四类口语样本，未应用业务规则。余弦相似度不代表预测概率。</p></div><button class="solid push" onclick="only=!only;intentions()">'+(only?'查看全部':'只看误判')+'</button></div><div class="table"><table><thead><tr><th>输入</th><th>标注</th><th>预测</th><th>相似度</th><th>结果</th></tr></thead><tbody>'+probes.filter(x=>!only||!x.ok).map(x=>'<tr><td>'+esc(x.text)+'</td><td>'+name[x.expected]+'</td><td>'+name[x.actual]+'</td><td>'+x.score.toFixed(3)+'</td><td>'+badge(x.ok,'命中','误判')+'</td></tr>').join('')+'</tbody></table></div></section>';
+}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='agentcheck-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+show()
+</script></html>

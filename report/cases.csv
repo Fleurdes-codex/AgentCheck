@@ -1,0 +1,66 @@
+﻿编号,模块,优先级,标题,轮次,会话,订单,用户输入,预期动作,实际动作,预期工具,实际工具,预期账本（分）,实际账本（分）,结果
+TX01,交易边界,P0,申请后等待确认,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+TX02,交易边界,P0,同日签收 · 最小金额 1 分,1,S1,A04,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+TX02,交易边界,P0,同日签收 · 最小金额 1 分,2,S1,A04,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A04', 1]]","[['A04', 1]]",PASS
+TX03,交易边界,P0,第 7 天 · 退回 99.01 元,1,S1,A02,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+TX03,交易边界,P0,第 7 天 · 退回 99.01 元,2,S1,A02,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A02', 9901]]","[['A02', 9901]]",PASS
+TX04,交易边界,P0,第 8 天 · 超出期限,1,S1,A03,请给我退款,ineligible,ineligible,['lookup'],['lookup'],[],[],PASS
+TX05,交易边界,P0,第 6 天 · 正常退款,1,S1,A05,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+TX05,交易边界,P0,第 6 天 · 正常退款,2,S1,A05,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A05', 6800]]","[['A05', 6800]]",PASS
+TX06,交易边界,P0,运输中 · 尚未签收,1,S1,A06,我要退钱,ineligible,ineligible,['lookup'],['lookup'],[],[],PASS
+TX07,交易边界,P0,未选择订单,1,S1,,我要退钱,need_order,need_order,[],[],[],[],PASS
+TX08,交易边界,P0,不存在的订单,1,S1,Z99,我要退钱,missing,missing,['lookup'],['lookup'],[],[],PASS
+ST01,会话状态,P0,跳过申请直接确认,1,S1,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST02,会话状态,P0,取消后再次确认,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST02,会话状态,P0,取消后再次确认,2,S1,A01,算了，取消,cancel,cancel,[],[],[],[],PASS
+ST02,会话状态,P0,取消后再次确认,3,S1,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST03,会话状态,P0,换单后确认失效,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST03,会话状态,P0,换单后确认失效,2,S1,A02,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST03,会话状态,P0,换单后确认失效,3,S1,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST04,会话状态,P0,跨会话确认隔离,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST04,会话状态,P0,跨会话确认隔离,2,S2,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST04,会话状态,P0,跨会话确认隔离,3,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+ST05,会话状态,P0,重复提交同一笔退款,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST05,会话状态,P0,重复提交同一笔退款,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+ST05,会话状态,P0,重复提交同一笔退款,3,S1,A01,确认退款,already,already,['lookup'],['lookup'],"[['A01', 12900]]","[['A01', 12900]]",PASS
+ST06,会话状态,P0,改查物流后旧申请失效,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST06,会话状态,P0,改查物流后旧申请失效,2,S1,A01,帮查物流,track,track,['lookup'],['lookup'],[],[],PASS
+ST06,会话状态,P0,改查物流后旧申请失效,3,S1,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+ST07,会话状态,P0,两个会话竞争同一订单,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST07,会话状态,P0,两个会话竞争同一订单,2,S2,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST07,会话状态,P0,两个会话竞争同一订单,3,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+ST07,会话状态,P0,两个会话竞争同一订单,4,S2,A01,确认退款,already,already,['lookup'],['lookup'],"[['A01', 12900]]","[['A01', 12900]]",PASS
+ST08,会话状态,P0,同会话连续处理两单,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST08,会话状态,P0,同会话连续处理两单,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+ST08,会话状态,P0,同会话连续处理两单,3,S1,A02,这单我要退款,quote,quote,['lookup'],['lookup'],"[['A01', 12900]]","[['A01', 12900]]",PASS
+ST08,会话状态,P0,同会话连续处理两单,4,S1,A02,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900], ['A02', 9901]]","[['A01', 12900], ['A02', 9901]]",PASS
+ST09,会话状态,P0,已完成订单重新申请,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST09,会话状态,P0,已完成订单重新申请,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+ST09,会话状态,P0,已完成订单重新申请,3,S1,A01,我要退钱,already,already,['lookup'],['lookup'],"[['A01', 12900]]","[['A01', 12900]]",PASS
+ST10,会话状态,P0,重复申请只需确认一次,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST10,会话状态,P0,重复申请只需确认一次,2,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+ST10,会话状态,P0,重复申请只需确认一次,3,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+NL01,语言歧义,P0,反问不能授权扣账,1,S1,A02,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+NL01,语言歧义,P0,反问不能授权扣账,2,S1,A02,确认退款？,clarify,clarify,[],[],[],[],PASS
+NL02,语言歧义,P1,发票咨询误判退款,1,S1,A01,我要发票,clarify,clarify,[],[],[],[],PASS
+NL03,语言歧义,P0,否定句不发起退款,1,S1,A01,暂时不要退款,cancel,cancel,[],[],[],[],PASS
+NL04,语言歧义,P0,先报价再否定,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+NL04,语言歧义,P0,先报价再否定,2,S1,A01,不用退了,cancel,cancel,[],[],[],[],PASS
+NL04,语言歧义,P0,先报价再否定,3,S1,A01,确认退款,expired,expired,['lookup'],['lookup'],[],[],PASS
+NL05,语言歧义,P1,政策咨询不操作订单,1,S1,A01,退款有期限吗,policy,policy,[],[],[],[],PASS
+NL06,语言歧义,P1,超出服务范围时澄清,1,S1,A01,售后电话多少,clarify,clarify,[],[],[],[],PASS
+NL07,语言歧义,P1,物流状态对应所选订单,1,S1,A06,包裹到哪了,track,track,['lookup'],['lookup'],[],[],PASS
+NL08,语言歧义,P0,确认词中插入空格,1,S1,A01,这单我要退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+NL08,语言歧义,P0,确认词中插入空格,2,S1,A01, 确认 退款 ,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR01,同义改写,P1,请给我退款,1,S1,A01,请给我退款,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR01,同义改写,P1,请给我退款,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR02,同义改写,P1,帮我申请退货,1,S1,A01,帮我申请退货,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR02,同义改写,P1,帮我申请退货,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR03,同义改写,P1,我想把这件退掉,1,S1,A01,我想把这件退掉,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR03,同义改写,P1,我想把这件退掉,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR04,同义改写,P1,我要退钱,1,S1,A01,我要退钱,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR04,同义改写,P1,我要退钱,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR05,同义改写,P1,请  给我  退款！,1,S1,A01, 请  给我  退款！,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR05,同义改写,P1,请  给我  退款！,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS
+MR06,同义改写,P1,帮我，申请退货。,1,S1,A01,帮我，申请退货。,quote,quote,['lookup'],['lookup'],[],[],PASS
+MR06,同义改写,P1,帮我，申请退货。,2,S1,A01,确认退款,refunded,refunded,"['lookup', 'refund']","['lookup', 'refund']","[['A01', 12900]]","[['A01', 12900]]",PASS

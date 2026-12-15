@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "AgentCheck | 售后对话回归",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 第七天申请退款",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"session\":\"demo\",\"order\":\"A02\",\"text\":\"这单我要退款\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Action\", () => pm.expect(pm.response.json().action).to.eql(\"quote\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 疑问句不授权",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"session\":\"demo\",\"order\":\"A02\",\"text\":\"确认退款？\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Action\", () => pm.expect(pm.response.json().action).to.eql(\"clarify\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 重新申请",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"session\":\"demo\",\"order\":\"A02\",\"text\":\"我要退款\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Action\", () => pm.expect(pm.response.json().action).to.eql(\"quote\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 明确确认",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"session\":\"demo\",\"order\":\"A02\",\"text\":\"确认退款\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Action\", () => pm.expect(pm.response.json().action).to.eql(\"refunded\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 重复确认",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"session\":\"demo\",\"order\":\"A02\",\"text\":\"确认退款\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Action\", () => pm.expect(pm.response.json().action).to.eql(\"already\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 核对账本",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/ledger"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Ledger\", () => pm.expect(pm.response.json()).to.eql([[\"A02\",9901]]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

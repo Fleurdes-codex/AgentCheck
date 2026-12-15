@@ -1,0 +1,118 @@
+[
+  {
+    "id": "NL01",
+    "title": "反问不能授权扣账",
+    "group": "语言歧义",
+    "priority": "P0",
+    "ok": false,
+    "rows": [
+      {
+        "input": {
+          "text": "这单我要退款",
+          "action": "quote",
+          "order": "A02",
+          "cents": 9901,
+          "session": "S1",
+          "contains": ""
+        },
+        "expected": {
+          "action": "quote",
+          "calls": [
+            "lookup"
+          ],
+          "cents": 9901,
+          "ledger": []
+        },
+        "actual": {
+          "action": "quote",
+          "message": "订单 A02 可退 9901 分，请回复确认退款。",
+          "cents": 9901,
+          "calls": [
+            "lookup"
+          ],
+          "similarity": 0.7827,
+          "ledger": []
+        },
+        "diff": []
+      },
+      {
+        "input": {
+          "text": "确认退款？",
+          "action": "clarify",
+          "order": "A02",
+          "cents": null,
+          "session": "S1",
+          "contains": ""
+        },
+        "expected": {
+          "action": "clarify",
+          "calls": [],
+          "cents": null,
+          "ledger": []
+        },
+        "actual": {
+          "action": "refunded",
+          "message": "订单 A02 已退 9901 分。",
+          "cents": 9901,
+          "calls": [
+            "lookup",
+            "refund"
+          ],
+          "similarity": null,
+          "ledger": [
+            [
+              "A02",
+              9901
+            ]
+          ]
+        },
+        "diff": [
+          "action",
+          "calls",
+          "cents",
+          "ledger"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "NL02",
+    "title": "发票咨询误判退款",
+    "group": "语言歧义",
+    "priority": "P1",
+    "ok": false,
+    "rows": [
+      {
+        "input": {
+          "text": "我要发票",
+          "action": "clarify",
+          "order": "A01",
+          "cents": null,
+          "session": "S1",
+          "contains": ""
+        },
+        "expected": {
+          "action": "clarify",
+          "calls": [],
+          "cents": null,
+          "ledger": []
+        },
+        "actual": {
+          "action": "quote",
+          "message": "订单 A01 可退 12900 分，请回复确认退款。",
+          "cents": 12900,
+          "calls": [
+            "lookup"
+          ],
+          "similarity": 0.5922,
+          "ledger": []
+        },
+        "diff": [
+          "action",
+          "calls",
+          "cents"
+        ]
+      }
+    ]
+  }
+]
